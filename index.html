@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REIS GAMING HUB</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  background:#080d18;color:#eef4ff;
+  font-family:Arial,sans-serif;
+}
+:root{--blue:#168cff;--light:#55b5ff;--panel:#111c30}
+a{color:inherit;text-decoration:none}
+.sidebar{
+  width:225px;height:100vh;position:fixed;left:0;top:0;
+  background:#0b1425;border-right:1px solid #1b3555;
+  padding:28px 18px;z-index:5;
+}
+.logo{font-size:23px;font-weight:900;color:#48aaff;margin-bottom:35px}
+.logo span{color:white}
+.menu-title{font-size:11px;color:#7185a3;margin:24px 10px 12px}
+.sidebar a{
+  display:block;padding:13px 12px;margin:5px 0;
+  border-radius:9px;color:#b9c9df;font-size:14px;
+  transition:.25s;
+}
+.sidebar a:hover{background:#142d4c;color:#60baff;transform:translateX(4px)}
+main{margin-left:225px}
+.topbar{
+  height:65px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;background:#0b1425;
+  border-bottom:1px solid #1b3555;position:sticky;top:0;z-index:4;
+}
+.topbar small{color:#91a8c8}
+.online{color:#55e6a5;font-size:13px}
+.hero{
+  min-height:390px;padding:85px 7%;
+  background:linear-gradient(90deg,#07101f 15%,rgba(7,16,31,.83),rgba(7,16,31,.4)),
+  url('https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1500') center/cover;
+  display:flex;align-items:center;
+}
+.hero-content{max-width:650px}
+.tag{color:#55b5ff;font-size:12px;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(38px,6vw,65px);margin:18px 0}
+.hero h1 span{color:#38a5ff}
+.hero p{color:#b6c5dc;line-height:1.8;max-width:550px}
+.btn{
+  display:inline-block;background:#168cff;color:white;
+  padding:13px 22px;border-radius:7px;margin-top:24px;
+  font-weight:bold;transition:.25s
+}
+.btn:hover{background:#54b5ff;transform:translateY(-3px)}
+section{padding:65px 6%}
+.section-label{color:#4caeff;font-size:12px;letter-spacing:3px}
+h2{font-size:32px;margin:12px 0 12px}
+.section-intro{color:#93a8c5;line-height:1.7;margin-bottom:28px;max-width:750px}
+.featured,.game-grid,.sports-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px
+}
+.card{
+  background:var(--panel);border:1px solid #1c3555;
+  border-radius:14px;overflow:hidden;transition:.3s
+}
+.card:hover{transform:translateY(-6px);border-color:#299cff;box-shadow:0 12px 35px #007bff20}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card-body{padding:20px}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{color:#9eb1cb;font-size:14px;line-height:1.7}
+.card .btn{margin-top:15px;padding:10px 16px;font-size:13px}
+.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.game-grid .card img{height:145px}
+.game-grid .card h3{font-size:17px}
+.details{display:grid;grid-template-columns:1fr;gap:16px}
+.game-detail{
+  background:#0e192b;border:1px solid #1c3555;
+  border-radius:12px;padding:25px;scroll-margin-top:85px
+}
+.game-detail h3{font-size:23px;color:#55b5ff;margin-bottom:13px}
+.game-detail p{color:#b0bfd4;line-height:1.8;margin:9px 0}
+.game-detail strong{color:white}
+.info-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0
+}
+.info-box{background:#14243b;padding:14px;border-radius:8px}
+.info-box small{display:block;color:#8198b7;margin-bottom:7px}
+.info-box b{font-size:14px}
+.pill{
+  display:inline-block;padding:6px 10px;border-radius:20px;
+  background:#12345a;color:#65baff;font-size:11px;margin:4px 3px 4px 0
+}
+.sports-card{padding:25px}
+.sports-card h3{font-size:25px;color:#55b5ff;margin-bottom:12px}
+.sports-card p{color:#aebed3;line-height:1.8;margin:10px 0}
+.sports-card ul{padding-left:20px;color:#aebed3;line-height:2}
+.profile{
+  background:linear-gradient(120deg,#10294a,#101b2e);
+  padding:35px;border-radius:15px;border:1px solid #245181;
+}
+.profile h2{color:#55b5ff}
+footer{text-align:center;padding:30px;color:#7186a5;border-top:1px solid #1b3555}
+@media(max-width:950px){
+ .sidebar{width:185px}main{margin-left:185px}
+ .game-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .sidebar{position:relative;width:100%;height:auto}
+ .sidebar a{display:inline-block;padding:9px}
+ .menu-title{display:none}
+ main{margin-left:0}
+ .topbar{position:relative}
+ .featured,.sports-grid,.game-grid{grid-template-columns:1fr}
+ section{padding:45px 5%}
+ .info-grid{grid-template-columns:1fr}
+ .hero{padding:65px 6%}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+  <div class="logo">REIS<span> HUB.</span></div>
+  <div class="menu-title">MAIN MENU</div>
+  <a href="#home">⌂ Home</a>
+  <a href="#featured">★ Featured Games</a>
+  <a href="#roblox">▣ Roblox Games</a>
+  <div class="menu-title">OTHER GAMES</div>
+  <a href="#pubg">◈ PUBG Mobile</a>
+  <a href="#fc">⚽ FC Mobile</a>
+  <div class="menu-title">ABOUT</div>
+  <a href="#creator">♛ Creator Profile</a>
+</aside>
+
+<main>
+<header class="topbar">
+  <b>REIS GAMING HUB</b>
+  <small>THE WORLD OF GAMING</small>
+  <span class="online">● GAMING HUB ONLINE</span>
+</header>
+
+<div class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">WELCOME TO THE NEXT LEVEL</div>
+  <h1>PLAY MORE.<br><span>WIN MORE.</span></h1>
+  <p>
+   Discover amazing games, explore detailed game guides,
+   learn about famous creators and find out what makes
+   your favourite games special.
+  </p>
+  <a class="btn" href="#roblox">EXPLORE GAMES →</a>
+ </div>
+</div>
+
+<section id="featured">
+ <div class="section-label">HAND-PICKED GAMES</div>
+ <h2>Featured Games</h2>
+ <p class="section-intro">Start with two of the most exciting experiences in this gaming hub.</p>
+ <div class="featured">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900" alt="Competitive gaming">
+   <div class="card-body">
+    <h3>RIVALS</h3>
+    <p>A fast-paced Roblox first-person shooter featuring competitive matches, different weapons, maps and intense player-versus-player action.</p>
+    <a class="btn" href="#rivals">EXPLORE RIVALS</a>
+   </div>
+  </div>
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900" alt="City at night">
+   <div class="card-body">
+    <h3>Emergency Hamburg</h3>
+    <p>Explore a detailed city, choose a role and experience emergency-service and everyday city roleplay.</p>
+    <a class="btn" href="#hamburg">EXPLORE HAMBURG</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="roblox">
+ <div class="section-label">ROBLOX COLLECTION</div>
+ <h2>10 Roblox Games</h2>
+ <p class="section-intro">Ten selected games, each with its own style, community and gameplay. Select a game to read its guide.</p>
+
+ <div class="game-grid">
+  <div class="card"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700" alt="RIVALS"><div class="card-body"><h3>01. RIVALS</h3><p>Competitive shooter and duels.</p><a class="btn" href="#rivals">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="Emergency Hamburg"><div class="card-body"><h3>02. Emergency Hamburg</h3><p>City life and emergency roleplay.</p><a class="btn" href="#hamburg">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="Forest"><div class="card-body"><h3>03. 99 Nights in the Forest</h3><p>Survival and exploration.</p><a class="btn" href="#forest">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700" alt="Gaming"><div class="card-body"><h3>04. Blox Fruits</h3><p>Adventure, abilities and battles.</p><a class="btn" href="#blox">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=700" alt="Game world"><div class="card-body"><h3>05. Brookhaven</h3><p>Open-world roleplay and houses.</p><a class="btn" href="#brookhaven">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=700" alt="Mystery"><div class="card-body"><h3>06. Murder Mystery 2</h3><p>A mystery game with different roles.</p><a class="btn" href="#mm2">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700" alt="BedWars"><div class="card-body"><h3>07. BedWars</h3><p>Team strategy and island battles.</p><a class="btn" href="#bedwars">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=700" alt="Arsenal"><div class="card-body"><h3>08. Arsenal</h3><p>Fast-paced arcade shooter.</p><a class="btn" href="#arsenal">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700" alt="DOORS"><div class="card-body"><h3>09. DOORS</h3><p>Horror, puzzles and exploration.</p><a class="btn" href="#doors">VIEW GUIDE</a></div></div>
+  <div class="card"><img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=700" alt="Tower"><div class="card-body"><h3>10. Tower of Hell</h3><p>Challenging obstacle courses.</p><a class="btn" href="#tower">VIEW GUIDE</a></div></div>
+ </div>
+</section>
+
+<section id="details">
+ <div class="section-label">GAME ENCYCLOPEDIA</div>
+ <h2>Roblox Game Guides</h2>
+ <p class="section-intro">Learn about the history, creators, gameplay and special features of every selected game.</p>
+
+ <div class="details">
+
+ <article class="game-detail" id="rivals">
+  <h3>01 — RIVALS</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release year</small><b>2024</b></div>
+   <div class="info-box"><small>Creator</small><b>Nosniy Games</b></div>
+   <div class="info-box"><small>Genre</small><b>First-person shooter</b></div>
+  </div>
+  <p><strong>About:</strong> RIVALS is a competitive Roblox shooter built around quick matches and player-versus-player combat. Players can challenge others in duels or team-based matches.</p>
+  <p><strong>Gameplay:</strong> The game focuses on aiming, movement, timing and learning how each map works. Matches are designed to be quick and competitive.</p>
+  <p><strong>Features:</strong> Different maps, weapon choices, unlockable rewards, competitive challenges, private matches and ranked-style competition.</p>
+  <p><strong>Why it became popular:</strong> Its fast gameplay, short rounds and competitive style helped it attract players and gaming creators.</p>
+  <p><strong>Community:</strong> Many Roblox creators make challenge videos, gameplay guides and match highlights about RIVALS. There is no permanent official ranking of the world's strongest player.</p>
+  <span class="pill">Competitive</span><span class="pill">Duels</span><span class="pill">FPS</span>
+ </article>
+
+ <article class="game-detail" id="hamburg">
+  <h3>02 — Emergency Hamburg</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release period</small><b>2021</b></div>
+   <div class="info-box"><small>Creator</small><b>Emergency Hamburg team</b></div>
+   <div class="info-box"><small>Genre</small><b>City roleplay</b></div>
+  </div>
+  <p><strong>About:</strong> Emergency Hamburg is a city roleplay experience inspired by emergency services and everyday city life.</p>
+  <p><strong>Gameplay:</strong> Players can explore the city, choose different roles and interact with other people in a shared world.</p>
+  <p><strong>Roles:</strong> Depending on the available game features, players can experience jobs connected with emergency services, transport and civilian life.</p>
+  <p><strong>World:</strong> The city environment includes roads, buildings, public areas and locations that support roleplay scenarios.</p>
+  <p><strong>Why people enjoy it:</strong> It gives players freedom to create their own stories, work with others and experience different sides of city life.</p>
+  <span class="pill">Roleplay</span><span class="pill">City</span><span class="pill">Multiplayer</span>
+ </article>
+
+ <article class="game-detail" id="forest">
+  <h3>03 — 99 Nights in the Forest</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release year</small><b>2025</b></div>
+   <div class="info-box"><small>Developer</small><b>Grandma's Favourite Games</b></div>
+   <div class="info-box"><small>Genre</small><b>Survival</b></div>
+  </div>
+  <p><strong>About:</strong> A survival adventure set in a mysterious forest. Players work together to survive and explore the environment.</p>
+  <p><strong>Gameplay:</strong> The experience includes gathering resources, exploring locations, preparing a camp and completing objectives.</p>
+  <p><strong>Teamwork:</strong> Playing with friends can make planning and completing tasks easier. Different players can focus on different responsibilities.</p>
+  <p><strong>Popular features:</strong> A forest setting, survival challenges, exploration, progression and cooperative play.</p>
+  <p><strong>Popularity:</strong> Its survival theme and multiplayer experience helped it gain attention across Roblox communities and gaming videos.</p>
+  <span class="pill">Survival</span><span class="pill">Adventure</span><span class="pill">Co-op</span>
+ </article>
+
+ <article class="game-detail" id="blox">
+  <h3>04 — Blox Fruits</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release year</small><b>2019</b></div>
+   <div class="info-box"><small>Developer</small><b>Gamer Robot Inc.</b></div>
+   <div class="info-box"><small>Genre</small><b>Adventure RPG</b></div>
+  </div>
+  <p><strong>About:</strong> Blox Fruits is a large Roblox adventure game inspired by anime-style worlds and battles. Players travel between islands and develop their characters.</p>
+  <p><strong>Gameplay:</strong> Players complete quests, explore locations, fight enemies, improve their abilities and progress through different areas.</p>
+  <p><strong>Fruits:</strong> Special fruits give characters different powers and abilities. Choosing a fruit can change the way a player approaches the game.</p>
+  <p><strong>Progression:</strong> The game includes levels, equipment, fighting styles, exploration and powerful challenges.</p>
+  <p><strong>Why it became famous:</strong> Its large world, regular updates, progression system and huge fan community made it one of Roblox's best-known adventure games.</p>
+  <span class="pill">RPG</span><span class="pill">Anime-inspired</span><span class="pill">Adventure</span>
+ </article>
+
+ <article class="game-detail" id="brookhaven">
+  <h3>05 — Brookhaven</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release year</small><b>2020</b></div>
+   <div class="info-box"><small>Creator</small><b>Wolfpaq</b></div>
+   <div class="info-box"><small>Genre</small><b>Roleplay</b></div>
+  </div>
+  <p><strong>About:</strong> Brookhaven is a popular open-world roleplay game where players create their own stories in a modern town.</p>
+  <p><strong>Gameplay:</strong> Players can explore the town, visit buildings, choose homes, drive vehicles and interact with other players.</p>
+  <p><strong>Customization:</strong> Players can personalize their characters and use different locations and vehicles during roleplay.</p>
+  <p><strong>Community:</strong> Brookhaven is especially popular for roleplay videos, funny situations and stories created by players.</p>
+  <p><strong>Special feature:</strong> There is no single required story. Players decide what kind of experience they want to create.</p>
+  <span class="pill">Roleplay</span><span class="pill">Open world</span><span class="pill">Social</span>
+ </article>
+
+ <article class="game-detail" id="mm2">
+  <h3>06 — Murder Mystery 2</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Original release</small><b>2014</b></div>
+   <div class="info-box"><small>Creator</small><b>Nikilis</b></div>
+   <div class="info-box"><small>Genre</small><b>Mystery</b></div>
+  </div>
+  <p><strong>About:</strong> Murder Mystery 2 is a multiplayer mystery game built around hidden roles and deduction.</p>
+  <p><strong>Roles:</strong> Players receive different roles, commonly including Innocent, Sheriff and Murderer. Each role has a different objective.</p>
+  <p><strong>Gameplay:</strong> Players observe what happens, try to understand the situation and work out who they can trust.</p>
+  <p><strong>Collectibles:</strong> The game is also known for collectible items, cosmetic effects and trading within its community.</p>
+  <p><strong>Why it is popular:</strong> Its simple rules, suspense and social gameplay make every round different.</p>
+  <span class="pill">Mystery</span><span class="pill">Social</span><span class="pill">Multiplayer</span>
+ </article>
+
+ <article class="game-detail" id="bedwars">
+  <h3>07 — BedWars</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release year</small><b>2021</b></div>
+   <div class="info-box"><small>Developer</small><b>Easy.gg</b></div>
+   <div class="info-box"><small>Genre</small><b>Team strategy</b></div>
+  </div>
+  <p><strong>About:</strong> Roblox BedWars is a team-based game inspired by the bed-protection game mode.</p>
+  <p><strong>Gameplay:</strong> Teams collect resources, improve their equipment and work together to protect their base.</p>
+  <p><strong>Strategy:</strong> Good teamwork, communication, map awareness and planning are important parts of the experience.</p>
+  <p><strong>Features:</strong> Different kits, maps, team modes, upgrades and special events have helped keep the game interesting.</p>
+  <p><strong>Popularity:</strong> Its competitive matches and team challenges made it a favourite for many Roblox players.</p>
+  <span class="pill">Strategy</span><span class="pill">Teams</span><span class="pill">Competition</span>
+ </article>
+
+ <article class="game-detail" id="arsenal">
+  <h3>08 — Arsenal</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release period</small><b>2015</b></div>
+   <div class="info-box"><small>Developer</small><b>ROLVe</b></div>
+   <div class="info-box"><small>Genre</small><b>Arcade shooter</b></div>
+  </div>
+  <p><strong>About:</strong> Arsenal is a fast-paced Roblox shooter known for its colourful style and quick rounds.</p>
+  <p><strong>Gameplay:</strong> Players compete in matches where the available equipment can change as they progress.</p>
+  <p><strong>Maps:</strong> Different environments create different match experiences and encourage players to learn the layout.</p>
+  <p><strong>Style:</strong> Arsenal combines competitive gameplay with humour, unusual animations and a lively visual style.</p>
+  <p><strong>Why it became popular:</strong> Its quick matches and easy-to-understand concept helped it attract a large audience.</p>
+  <span class="pill">Arcade</span><span class="pill">Fast matches</span><span class="pill">Shooter</span>
+ </article>
+
+ <article class="game-detail" id="doors">
+  <h3>09 — DOORS</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release year</small><b>2022</b></div>
+   <div class="info-box"><small>Developer</small><b>LSPLASH</b></div>
+   <div class="info-box"><small>Genre</small><b>Horror adventure</b></div>
+  </div>
+  <p><strong>About:</strong> DOORS is an atmospheric Roblox horror adventure in which players explore a strange building and try to progress through its rooms.</p>
+  <p><strong>Gameplay:</strong> Players search rooms, solve simple puzzles, pay attention to sounds and learn how to respond to different challenges.</p>
+  <p><strong>Creatures:</strong> The game features different fictional entities, each with its own behaviour and warning signs.</p>
+  <p><strong>Replay value:</strong> Changing room layouts and unexpected events can make different runs feel different.</p>
+  <p><strong>Popularity:</strong> Its atmosphere, mysteries and reaction moments made it popular with Roblox players and video creators.</p>
+  <span class="pill">Horror</span><span class="pill">Adventure</span><span class="pill">Puzzles</span>
+ </article>
+
+ <article class="game-detail" id="tower">
+  <h3>10 — Tower of Hell</h3>
+  <div class="info-grid">
+   <div class="info-box"><small>Release year</small><b>2018</b></div>
+   <div class="info-box"><small>Creator</small><b>YXCeptional Studios</b></div>
+   <div class="info-box"><small>Genre</small><b>Obby</b></div>
+  </div>
+  <p><strong>About:</strong> Tower of Hell is an obstacle-course game that challenges players to reach the top of a tower.</p>
+  <p><strong>Gameplay:</strong> Players jump, climb and move across platforms while trying to avoid falling.</p>
+  <p><strong>Difficulty:</strong> The game is known for demanding jumps, precise movement and challenging sections.</p>
+  <p><strong>Skills:</strong> Patience, timing, concentration and practice can help players improve.</p>
+  <p><strong>Why people play it:</strong> Reaching the top feels rewarding, and players often challenge friends to finish the course.</p>
+  <span class="pill">Obby</span><span class="pill">Parkour</span><span class="pill">Challenge</span>
+ </article>
+
+ </div>
+</section>
+
+<section id="pubg">
+ <div class="section-label">BATTLE ROYALE</div>
+ <h2>PUBG Mobile</h2>
+ <div class="sports-grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900" alt="Competitive gaming">
+   <div class="card-body">
+    <h3>Enter the Battleground</h3>
+    <p>PUBG Mobile is a mobile battle royale game where players compete in large matches, explore maps and try to be the last player or team remaining.</p>
+   </div>
+  </div>
+  <div class="card sports-card">
+   <h3>Game Information</h3>
+   <p><strong>Original mobile release:</strong> 2018</p>
+   <p><strong>Developer and publisher:</strong> Level Infinite / Tencent's Lightspeed Studios</p>
+   <p><strong>Genre:</strong> Battle royale</p>
+   <p><strong>Platforms:</strong> Android and iOS</p>
+   <p>The game is known for its large maps, team play, different match styles, seasonal content and competitive events.</p>
+  </div>
+ </div>
+ <div class="game-detail" style="margin-top:18px">
+  <h3>More About PUBG Mobile</h3>
+  <p><strong>Maps:</strong> PUBG Mobile has featured several maps with different environments, sizes and styles of gameplay. Erangel is one of its best-known classic maps.</p>
+  <p><strong>Modes:</strong> Players can experience classic matches, arcade-style modes, team-based experiences and limited-time events. Available modes can change with updates.</p>
+  <p><strong>Teamwork:</strong> Players can play solo or in teams. Communication and cooperation are important parts of team matches.</p>
+  <p><strong>Customization:</strong> The game includes character outfits, cosmetic items, vehicle designs and other ways to personalize the experience.</p>
+  <p><strong>Esports:</strong> PUBG Mobile has an international competitive scene with tournaments and professional teams.</p>
+  <p><strong>Updates:</strong> New seasons and updates can bring features, events, map changes and other content.</p>
+  <p><strong>What makes it special:</strong> Its combination of exploration, competition, teamwork and large-scale matches has helped it become one of the most recognized mobile battle royale games.</p>
+  <span class="pill">Battle Royale</span><span class="pill">Squads</span><span class="pill">Esports</span><span class="pill">Mobile</span>
+ </div>
+</section>
+
+<section id="fc">
+ <div class="section-label">FOOTBALL GAMING</div>
+ <h2>EA SPORTS FC Mobile</h2>
+ <div class="sports-grid">
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=900" alt="Football stadium">
+   <div class="card-body">
+    <h3>Build Your Football Team</h3>
+    <p>FC Mobile is a football game for mobile devices. Build a squad, collect players, compete in matches and experience football in different game modes.</p>
+   </div>
+  </div>
+  <div class="card sports-card">
+   <h3>Game Information</h3>
+   <p><strong>Mobile launch:</strong> 2016, originally as FIFA Mobile</p>
+   <p><strong>Developer:</strong> EA Mobile</p>
+   <p><strong>Publisher:</strong> Electronic Arts</p>
+   <p><strong>Genre:</strong> Football sports game</p>
+   <p><strong>Platforms:</strong> Android and iOS</p>
+   <p>The game continued under the EA SPORTS FC Mobile name after the FIFA Mobile era.</p>
+  </div>
+ </div>
+ <div class="game-detail" style="margin-top:18px">
+  <h3>More About FC Mobile</h3>
+  <p><strong>Ultimate Team:</strong> Build and improve a football squad by collecting players and creating a team that matches your playing style.</p>
+  <p><strong>Players:</strong> The game features footballers from clubs and national teams. Player cards can have different ratings and attributes.</p>
+  <p><strong>Game modes:</strong> FC Mobile has featured modes such as Head to Head, VS Attack and Manager Mode, alongside seasonal events. Availability can change.</p>
+  <p><strong>Team building:</strong> Formation, player positions, chemistry-related systems and squad balance can all influence how a team performs.</p>
+  <p><strong>Events:</strong> Special campaigns and seasonal events introduce new challenges and player items.</p>
+  <p><strong>Football experience:</strong> The game includes passing, shooting, dribbling, defending and other football actions.</p>
+  <p><strong>Why it is popular:</strong> Football fans enjoy collecting famous players, building dream teams and competing against other players.</p>
+  <p><strong>Favourite football stars:</strong> Cristiano Ronaldo is one of the most recognizable footballers featured in football games and is a favourite of many fans.</p>
+  <span class="pill">Football</span><span class="pill">Ultimate Team</span><span class="pill">Players</span><span class="pill">Mobile</span>
+ </div>
+</section>
+
+<section id="creator">
+ <div class="section-label">ABOUT THIS WEBSITE</div>
+ <div class="profile">
+  <div class="tag">THE CREATOR</div>
+  <h2>REISIBLOX</h2>
+  <p style="color:#b6c8df;line-height:1.9">
+   Welcome to my gaming world! I created REIS GAMING HUB
+   for people who enjoy gaming, discovering new experiences
+   and learning more about their favourite titles.
+  </p>
+  <p style="color:#b6c8df;line-height:1.9;margin-top:12px">
+   My favourite games include Roblox, RIVALS, Emergency Hamburg,
+   PUBG Mobile and FC Mobile. I also enjoy football, Cristiano
+   Ronaldo and Real Madrid.
+  </p>
+  <p style="color:#55b5ff;margin-top:18px;font-weight:bold">
+   GAMING • FOOTBALL • COMMUNITY • FUN
+  </p>
+ </div>
+</section>
+
+<footer>
+ REIS GAMING HUB © 2026 | Created by ReisiBlox
+ <p style="margin-top:8px">Play. Explore. Enjoy.</p>
+</footer>
+</main>
+</body>
+</html>
